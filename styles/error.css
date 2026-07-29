@@ -1,0 +1,52 @@
+/* 404 page — built from layouts/05-flex-centering.html. The header, nav,
+   and footer keep the same skeleton as every other page (a flex column,
+   as in 06-flex-page), and main itself uses flex centering to put the
+   sad-cheese card dead center in whatever space is left. */
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+
+  > header {
+    padding: var(--space-2) var(--space-3);
+    border-block-end: var(--border);
+    background: var(--panel);
+  }
+
+  > nav {
+    padding: var(--space-1) var(--space-3);
+    border-block-end: var(--border);
+    background: var(--panel);
+  }
+
+  > main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--space-3);
+    text-align: center;
+  }
+
+  > footer {
+    padding: var(--space-2) var(--space-3);
+    border-block-start: var(--border);
+    background: var(--panel);
+    text-align: center;
+  }
+}
+
+.card {
+  max-width: 24rem;
+  padding: var(--space-3);
+  border: var(--border);
+  border-block-start: var(--rule);
+  background: var(--panel);
+}
+
+.card img {
+  width: 8rem;
+  margin-inline: auto;
+  margin-block-end: var(--space-2);
+}

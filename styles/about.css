@@ -1,0 +1,37 @@
+/* About page — built from layouts/02-float.html. The board figure floats
+   left in the history article and the following paragraphs wrap around
+   it; footer uses clear: both so it starts below the float rather than
+   sliding up beside it. */
+
+body {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding: var(--space-3);
+}
+
+article {
+  figure {
+    float: left;
+    width: 11rem;
+    margin: 0 var(--space-2) var(--space-1) 0;
+    padding: var(--space-2);
+    border: var(--border);
+    background: var(--panel);
+  }
+}
+
+.board {
+  clear: both;
+  margin-block-start: var(--space-4);
+}
+
+.board h2 {
+  margin-block-end: var(--space-2);
+}
+
+body > footer {
+  clear: both;
+  margin-block-start: var(--space-3);
+  padding: var(--space-2) 0;
+  border-block-start: var(--rule);
+}

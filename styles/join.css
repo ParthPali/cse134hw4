@@ -1,0 +1,86 @@
+/* Join page — built from layouts/06-flex-page.html (flex column: header,
+   nav, and footer take natural height, main grows to fill the rest) plus
+   layouts/05-flex-centering.html (main itself flex-centers the form
+   card on both axes). */
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+
+  > header {
+    padding: var(--space-2) var(--space-3);
+    border-block-end: var(--border);
+    background: var(--panel);
+  }
+
+  > nav {
+    padding: var(--space-1) var(--space-3);
+    border-block-end: var(--border);
+    background: var(--panel);
+  }
+
+  > main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--space-3);
+  }
+
+  > footer {
+    padding: var(--space-2) var(--space-3);
+    border-block-start: var(--border);
+    background: var(--panel);
+    text-align: center;
+  }
+}
+
+.card {
+  width: 100%;
+  max-width: 28rem;
+  padding: var(--space-3);
+  border: var(--border);
+  border-block-start: var(--rule);
+  background: var(--panel);
+}
+
+.field {
+  display: block;
+  margin-block-end: var(--space-2);
+}
+
+.field label {
+  display: block;
+  font-size: var(--text-s);
+  font-weight: 700;
+  margin-block-end: 0.25em;
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field select {
+  width: 100%;
+  padding: var(--space-1);
+  border: var(--border);
+  background: var(--paper);
+  font: inherit;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+}
+
+.checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: var(--text-s);
+  font-weight: normal;
+}
+
+.why-join {
+  margin-block-end: var(--space-2);
+}

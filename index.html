@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The CSE Cheese Society</title>
+  <meta name="description" content="Home of The CSE Cheese Society: a community of students, staff, and cheese enthusiasts who taste, learn about, and discuss cheese together.">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/site.css">
+  <link rel="stylesheet" href="styles/home.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">
+      <img src="images/logo.svg" alt="" width="40" height="40">
+      <span>The CSE Cheese Society</span>
+    </a>
+  </header>
+
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="guide/index.html">Guide</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="join.html">Join</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>Welcome to The CSE Cheese Society</h1>
+    <p>We are a community of students, staff, and cheese enthusiasts who gather to taste, learn about, and discuss cheeses from around the world. Whether you are an experienced cheese connoisseur or simply cheese-curious, you are welcome here.</p>
+    <p>Explore our <a href="guide/index.html">cheese guide</a>, learn more <a href="about.html">about the Society</a>, or <a href="join.html">join us</a> at an upcoming tasting.</p>
+
+    <button class="btn cheese-fact-trigger" commandfor="cheese-fact" command="toggle-popover">
+      Cheese Fact
+    </button>
+
+    <div id="cheese-fact" popover>
+      <h2>Cheese Fact</h2>
+      <p>Cheese is one of the world's oldest prepared foods, with evidence of cheesemaking dating back thousands of years.</p>
+      <button class="btn" commandfor="cheese-fact" command="hide-popover">Close</button>
+    </div>
+  </main>
+
+  <aside>
+    <h2>Cheese of the Month</h2>
+    <div class="month">
+      <p>This month, we are celebrating blue cheese — bold, distinctive, and full of character.</p>
+      <p><a href="guide/blue.html">Read about blue cheeses →</a></p>
+    </div>
+  </aside>
+
+  <footer>
+    <p>&copy; 2026 The CSE Cheese Society. Cheese responsibly.</p>
+  </footer>
+</body>
+</html>

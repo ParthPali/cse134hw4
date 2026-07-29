@@ -1,0 +1,71 @@
+/* Guide index — built from layouts/01-flow.html. Everything here stacks in
+   normal document flow; the only layout rule is the classic centered
+   column (max-width + margin-inline: auto) on the wrapping <main>. The
+   shared header/nav/footer chrome (site.css) is unaffected by this page. */
+
+body {
+  padding: var(--space-3);
+}
+
+main {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding: var(--space-2) var(--space-3);
+}
+
+main section {
+  margin-block-end: var(--space-3);
+}
+
+main section p {
+  padding: var(--space-2);
+  border: var(--border);
+  background: var(--panel);
+}
+
+.byline {
+  color: var(--ink);
+  font-size: var(--text-s);
+  margin-block-end: var(--space-3);
+}
+
+.families {
+  list-style: none;
+  display: block;
+  padding: 0;
+}
+
+.families li {
+  border-block-end: var(--border);
+}
+
+.families a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+  text-decoration: none;
+}
+
+.families img {
+  width: 4.5rem;
+  height: auto;
+}
+
+.families h3 {
+  margin: 0 0 0.25em;
+}
+
+.families p {
+  margin: 0;
+  font-size: var(--text-s);
+}
+
+/* Named view-transition targets — matched by the same class name on each
+   family page's hero image, so the cheese morphs from list to detail. */
+@media (prefers-reduced-motion: no-preference) {
+  .vt-fresh { view-transition-name: cheese-fresh; }
+  .vt-soft { view-transition-name: cheese-soft; }
+  .vt-blue { view-transition-name: cheese-blue; }
+  .vt-hard { view-transition-name: cheese-hard; }
+}

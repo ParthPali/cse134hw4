@@ -1,0 +1,142 @@
+/* Shared chrome — the header, nav, and footer look the same on every page.
+   Layout demos decide WHERE these regions sit (grid areas, flex order…);
+   this file only decides what they look like. Kept in the "chrome" layer
+   declared by global.css, so any unlayered page rule wins automatically. */
+
+@layer chrome {
+  header {
+    display: flex;
+    align-items: center;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: var(--text-l);
+    color: var(--ink);
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+
+  .brand img {
+    width: var(--logo-size);
+    height: var(--logo-size);
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    list-style: none;
+  }
+
+  nav a {
+    display: inline-block;
+    padding-block: var(--space-1);
+    text-decoration: none;
+    font-size: var(--text-s);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+
+  nav a[aria-current="page"] {
+    color: var(--accent);
+    text-decoration-line: underline;
+  }
+
+  footer {
+    font-size: var(--text-s);
+  }
+
+  footer p {
+    margin: 0;
+  }
+
+  /* Popovers (Cheese Fact on the home page) */
+  [popover] {
+    max-width: 24rem;
+    margin: auto;
+    padding: var(--space-3);
+    border: var(--border);
+    border-block-start: var(--rule);
+    background: var(--panel);
+    color: var(--ink);
+  }
+
+  [popover]::backdrop {
+    background: rgb(17 17 17 / 35%);
+  }
+
+  /* Dialogs (Why join? on join.html) */
+  dialog {
+    max-width: 28rem;
+    margin: auto;
+    padding: var(--space-3);
+    border: var(--border);
+    border-block-start: var(--rule);
+    background: var(--panel);
+    color: var(--ink);
+  }
+
+  dialog::backdrop {
+    background: rgb(17 17 17 / 45%);
+  }
+
+  dialog ul {
+    padding-inline-start: var(--space-3);
+    list-style: disc;
+
+    li {
+      margin-block-end: var(--space-1);
+    }
+  }
+
+  /* Details/summary (board bios on about.html) */
+  details {
+    padding: var(--space-2);
+    border: var(--border);
+    background: var(--panel);
+    margin-block-end: var(--space-2);
+  }
+
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  details p {
+    margin-block: var(--space-2) 0;
+  }
+
+  /* Buttons used with invoker commands */
+  .btn {
+    display: inline-block;
+    padding: var(--space-1) var(--space-2);
+    border: var(--border);
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+  }
+}
+
+/* Cross-document view transitions, site-wide. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
